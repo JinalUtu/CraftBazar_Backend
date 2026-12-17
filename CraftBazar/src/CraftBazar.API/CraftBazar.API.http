@@ -1,0 +1,6 @@
+@CraftBazar.API_HostAddress = http://localhost:5026
+
+GET {{CraftBazar.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CraftBazar.API/CraftBazar.API.csproj" />
+    <Project Path="src/CraftBazar.Application/CraftBazar.Application.csproj" />
+    <Project Path="src/CraftBazar.Infrastructure/CraftBazar.Infrastructure.csproj" />
+  </Folder>
+</Solution>
