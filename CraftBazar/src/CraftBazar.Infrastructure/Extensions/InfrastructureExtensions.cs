@@ -1,7 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
 
 namespace CraftBazar.Infrastructure.Extensions;
 
@@ -16,6 +15,7 @@ public static class InfrastructureExtensions
                 "Database connection string 'DefaultConnection' is missing.");
         }
         services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
+        services.AddSingleton<SqlConnectionProvider>();
         return services;
     }
 }
