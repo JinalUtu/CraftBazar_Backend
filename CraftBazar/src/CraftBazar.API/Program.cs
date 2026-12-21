@@ -1,3 +1,4 @@
+using CraftBazar.API.Middleware;
 using CraftBazar.Application.Extensions;
 using CraftBazar.Infrastructure.Extensions;
 
@@ -20,6 +21,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+// Global exception handling
+app.UseMiddleware<GlobalExceptionMiddleware>();
 
 app.UseHttpsRedirection();
 
