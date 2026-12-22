@@ -1,3 +1,6 @@
+using CraftBazar.Application.AppServices.Contracts;
+using CraftBazar.Infrastructure.Configurations;
+using CraftBazar.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,6 +19,8 @@ public static class InfrastructureExtensions
         }
         services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
         services.AddSingleton<SqlConnectionProvider>();
+        services.Configure<JwtSettings>(configuration.GetSection("Jwt"));
+        services.AddScoped<IJwtService, JwtService>();
         return services;
     }
 }
