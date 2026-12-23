@@ -1,9 +1,9 @@
+using CraftBazar.Infrastructure.Entities;
+
 namespace CraftBazar.Application.AppServices.Contracts;
 
 public interface IJwtService
 {
     string GenerateToken(
-        int userId,
-        string email,
-        string role);
+        User user);
 }

@@ -3,11 +3,13 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using CraftBazar.Application.AppServices.Contracts;
-using CraftBazar.Infrastructure.Configurations;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using CraftBazar.Application.AppServices.Configurations;
+using CraftBazar.Infrastructure.Entities;
 
-namespace CraftBazar.Infrastructure.Services;
+
+namespace CraftBazar.Application.Services;
 
 public sealed class JwtService : IJwtService
 {
@@ -18,20 +20,30 @@ public sealed class JwtService : IJwtService
         _jwtSettings = jwtSettings.Value;
     }
 
-    public string GenerateToken(
-        int userId,
-        string email,
-        string role)
+    public string GenerateToken(User user)
     {
+        // Validate user role
+        if (user.Role is null)
+        {
+            throw new InvalidOperationException(
+                "User role is not available.");
+        }
+
         // 1. Create user claims
         var claims = new List<Claim>
-        {
-            new Claim(ClaimTypes.NameIdentifier, userId.ToString()),
-            new Claim(JwtRegisteredClaimNames.Email, email),
-            new Claim(ClaimTypes.Role, role)
-        };
+    {
+        new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+        new Claim(JwtRegisteredClaimNames.Email, user.Email),
+        new Claim(ClaimTypes.Role, user.Role.Name)
+    };
 
         // 2. Create the security key
+        if (string.IsNullOrWhiteSpace(_jwtSettings.Key))
+        {
+            throw new InvalidOperationException(
+                "JWT Key is missing or empty.");
+        }
+
         var key = new SymmetricSecurityKey(
             Encoding.UTF8.GetBytes(_jwtSettings.Key));
 

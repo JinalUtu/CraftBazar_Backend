@@ -1,6 +1,10 @@
+using CraftBazar.Application.AppServices.Contracts;
 using CraftBazar.Application.Common.Dispatchers;
+using CraftBazar.Application.Services;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
+using CraftBazar.Application.Commands.Authentication.Register;
+using CraftBazar.Application.Commands.Authentication.Login;
 
 namespace CraftBazar.Application.Extensions;
 
@@ -17,6 +21,17 @@ public static class ApplicationExtensions
 
         services.AddValidatorsFromAssembly(
             typeof(ApplicationExtensions).Assembly);
+
+        services.AddScoped<IJwtService, JwtService>();
+        services.AddScoped<IPasswordService, PasswordService>();
+
+        services.AddScoped<
+            ICommandHandler<RegisterCommand, int>,
+            RegisterCommandHandler>();
+
+        services.AddScoped<
+            ICommandHandler<LoginCommand, LoginResponseDto>,
+            LoginCommandHandler>();
 
         return services;
     }

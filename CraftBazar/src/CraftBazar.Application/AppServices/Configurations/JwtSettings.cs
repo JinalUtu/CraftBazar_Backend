@@ -1,4 +1,4 @@
-namespace CraftBazar.Infrastructure.Configurations;
+namespace CraftBazar.Application.AppServices.Configurations;
 
 public sealed class JwtSettings
 {

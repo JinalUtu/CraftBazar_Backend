@@ -1,3 +1,6 @@
+using CraftBazar.Infrastructure.Enums;
+namespace CraftBazar.Infrastructure.Entities;
+
 public class User : BaseEntity
 {
     public string FirstName { get; set; }
@@ -15,4 +18,6 @@ public class User : BaseEntity
     public int RoleId { get; set; }
 
     public Role? Role { get; set; }
+
+    public ApprovalStatus ApprovalStatus { get; set; }
 }

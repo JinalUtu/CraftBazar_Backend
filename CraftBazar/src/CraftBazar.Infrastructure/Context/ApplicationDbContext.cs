@@ -1,5 +1,7 @@
-using CraftBazar.Infrastructure.Enums;
+using CraftBazar.Infrastructure.Entities;
 using Microsoft.EntityFrameworkCore;
+
+namespace CraftBazar.Infrastructure.Context;
 
 public class ApplicationDbContext : DbContext
 {

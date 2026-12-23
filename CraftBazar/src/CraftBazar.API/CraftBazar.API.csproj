@@ -17,8 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CraftBazar.Application\CraftBazar.Application.csproj" />
-    <ProjectReference Include="..\CraftBazar.Infrastructure\CraftBazar.Infrastructure.csproj" />
+    <ProjectReference Include="..\CraftBazar.Application\CraftBazar.Application.csproj" />  
   </ItemGroup>
 
 </Project>
