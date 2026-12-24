@@ -11,13 +11,16 @@ public sealed class RegisterCommandHandler
 {
     private readonly IUserRepository _userRepository;
     private readonly IPasswordService _passwordService;
+    private readonly IRoleRepository _roleRepository;
 
     public RegisterCommandHandler(
         IUserRepository userRepository,
-        IPasswordService passwordService)
+        IPasswordService passwordService,
+        IRoleRepository roleRepository)
     {
         _userRepository = userRepository;
         _passwordService = passwordService;
+        _roleRepository = roleRepository;
     }
 
     public async Task<int> HandleAsync(
@@ -34,9 +37,29 @@ public sealed class RegisterCommandHandler
             throw new ConflictException("Email is already registered.");
         }
 
+        // Check Role Exists
+        var roleExists = await _roleRepository.RoleExistsAsync(command.RoleId);
+        if (!roleExists)
+        {
+            throw new Exception(
+                "Invalid role selected.");
+        }
+
+        // Prevent Admin Registration
+        if (command.RoleId == 1)
+        {
+            throw new Exception(
+                "Admin registration is not allowed.");
+        }
+
         // 2. Hash the password
         var passwordHash = _passwordService.HashPassword(
             command.Password);
+
+        // Determine approval status
+        var approvalStatus = command.RoleId == (int)RoleType.Customer
+            ? ApprovalStatus.Approved
+            : ApprovalStatus.Pending;
 
         // 3. Create User entity
         var user = new User
@@ -45,10 +68,8 @@ public sealed class RegisterCommandHandler
             LastName = command.LastName,
             Email = command.Email,
             PasswordHash = passwordHash,
-
-            // 4. Assign default Customer role
-            RoleId = (int)RoleType.Customer,
-
+            RoleId = command.RoleId,
+            ApprovalStatus = approvalStatus,
             CreatedDate = DateTime.UtcNow,
             IsDeleted = false
         };

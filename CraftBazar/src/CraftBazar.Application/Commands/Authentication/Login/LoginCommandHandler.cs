@@ -1,6 +1,7 @@
 using CraftBazar.Application.AppServices.Contracts;
 using CraftBazar.Application.Common.Exceptions;
 using CraftBazar.Application.Repositories;
+using CraftBazar.Infrastructure.Enums;
 
 namespace CraftBazar.Application.Commands.Authentication.Login;
 
@@ -39,7 +40,18 @@ public sealed class LoginCommandHandler : ICommandHandler<LoginCommand, LoginRes
             throw new BadRequestException(
                 "Invalid email or password.");
         }
+        // Check approval status
+        if (user.ApprovalStatus == ApprovalStatus.Pending)
+        {
+            throw new ForbiddenException(
+                "Your account is waiting for admin approval.");
+        }
 
+        if (user.ApprovalStatus == ApprovalStatus.Rejected)
+        {
+            throw new ForbiddenException(
+                "Your account registration has been rejected.");
+        }
         // 4. Generate JWT token
         var token = _jwtService.GenerateToken(user);
 
