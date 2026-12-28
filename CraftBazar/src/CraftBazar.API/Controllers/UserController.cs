@@ -2,9 +2,11 @@ using CraftBazar.API.Common.Models.Responses;
 using CraftBazar.Infrastructure.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using CraftBazar.Application.Users.DTOs;
 
 [ApiController]
 [Route("api/users")]
+[Produces("application/json")]
 public class UserController : ControllerBase
 {
     private readonly IQueryDispatcher _queryDispatcher;
@@ -17,6 +19,10 @@ public class UserController : ControllerBase
 
     [HttpGet]
     [Authorize(Roles = nameof(RoleType.Admin))]
+    [ProducesResponseType(typeof(ApiResponse<List<UserResponseDto>>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult> GetAllUsers(
         [FromQuery] GetUsersQuery query,
         CancellationToken cancellationToken)
@@ -33,6 +39,11 @@ public class UserController : ControllerBase
 
     [HttpPut("{userId}/approval")]
     [Authorize(Roles = nameof(RoleType.Admin))]
+    [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> UpdateUserApproval(
     int userId,
     UpdateUserApprovalCommand command,
@@ -51,7 +62,12 @@ public class UserController : ControllerBase
     }
 
     [HttpPatch("{userId}")]
-    [Authorize(Roles = nameof(RoleType.Admin))]
+    [Authorize]
+    [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> UpdateUser(
     [FromRoute] int userId,
     [FromBody] UpdateUserCommand command,
@@ -67,6 +83,10 @@ public class UserController : ControllerBase
 
     [HttpDelete("{userId}")]
     [Authorize(Roles = nameof(RoleType.Admin))]
+    [ProducesResponseType(typeof(ApiResponse<bool>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> DeleteUser(
     int userId,
     CancellationToken cancellationToken)
@@ -78,5 +98,30 @@ public class UserController : ControllerBase
         return Ok(ApiResponse<bool>.SuccessResponse(
             true,
             "User deleted successfully."));
+    }
+
+    [HttpGet("{userId}")]
+    [Authorize]
+    [ProducesResponseType(typeof(ApiResponse<UserResponseDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    public async Task<ActionResult> GetUser(
+    int userId,
+    CancellationToken cancellationToken)
+    {
+        var query = new GetUserByIdQuery
+        {
+            UserId = userId
+        };
+
+        var response = await _queryDispatcher.SendAsync(
+            query,
+            cancellationToken);
+
+        return Ok(
+            ApiResponse<UserResponseDto>.SuccessResponse(
+                response,
+                "User retrieved successfully"));
     }
 }

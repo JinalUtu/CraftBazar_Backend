@@ -1,3 +1,4 @@
+using CraftBazar.Application.Users.DTOs;
 using Dapper;
 
 namespace CraftBazar.Application.Queries.User;

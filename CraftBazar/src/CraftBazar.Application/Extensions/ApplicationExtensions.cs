@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using CraftBazar.Application.Commands.Authentication.Register;
 using CraftBazar.Application.Commands.Authentication.Login;
 using CraftBazar.Application.Queries.User;
+using CraftBazar.Application.Users.DTOs;
 
 namespace CraftBazar.Application.Extensions;
 
@@ -35,6 +36,7 @@ public static class ApplicationExtensions
             LoginCommandHandler>();
 
         services.AddScoped<IQueryHandler<GetUsersQuery, List<UserResponseDto>>, GetUsersQueryHandler>();
+        services.AddScoped<IQueryHandler<GetUserByIdQuery, UserResponseDto>, GetUserByIdQueryHandler>();
         services.AddScoped<ICommandHandler<UpdateUserApprovalCommand, bool>, UpdateUserApprovalCommandHandler>();
         services.AddScoped<ICommandHandler<UpdateUserCommand, bool>, UpdateUserCommandHandler>();
         services.AddScoped<ICommandHandler<DeleteUserCommand, bool>, DeleteUserCommandHandler>();

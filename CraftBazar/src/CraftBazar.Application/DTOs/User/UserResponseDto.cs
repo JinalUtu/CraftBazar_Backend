@@ -1,3 +1,5 @@
+namespace CraftBazar.Application.Users.DTOs;
+
 public class UserResponseDto
 {
     public int Id { get; set; }
