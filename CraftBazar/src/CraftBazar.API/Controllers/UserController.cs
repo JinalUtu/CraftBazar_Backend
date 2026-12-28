@@ -31,11 +31,22 @@ public class UserController : ControllerBase
                 "Users retrieved successfully."));
     }
 
-    [HttpPut]
+    [HttpPut("{userId}/approval")]
     [Authorize(Roles = nameof(RoleType.Admin))]
-    public async Task<ActionResult> UpdateUserApproval([FromBody] UpdateUserApprovalCommand command, CancellationToken cancellationToken)
+    public async Task<IActionResult> UpdateUserApproval(
+    int userId,
+    UpdateUserApprovalCommand command,
+    CancellationToken cancellationToken)
     {
-        await _commandDispatcher.SendAsync(command, cancellationToken);
-        return Ok(ApiResponse<bool>.SuccessResponse(true, "User approval status updated successfully."));
+        command.UserId = userId;
+
+        await _commandDispatcher.SendAsync(
+            command,
+            cancellationToken);
+
+        return Ok(
+            ApiResponse<bool>.SuccessResponse(
+                true,
+                "User approval status updated successfully."));
     }
 }
