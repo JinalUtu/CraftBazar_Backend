@@ -36,6 +36,8 @@ public static class ApplicationExtensions
 
         services.AddScoped<IQueryHandler<GetUsersQuery, List<UserResponseDto>>, GetUsersQueryHandler>();
         services.AddScoped<ICommandHandler<UpdateUserApprovalCommand, bool>, UpdateUserApprovalCommandHandler>();
+        services.AddScoped<ICommandHandler<UpdateUserCommand, bool>, UpdateUserCommandHandler>();
+        services.AddScoped<ICommandHandler<DeleteUserCommand, bool>, DeleteUserCommandHandler>();
 
         return services;
     }

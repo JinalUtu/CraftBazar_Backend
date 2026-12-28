@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/users")]
 public class UserController : ControllerBase
 {
     private readonly IQueryDispatcher _queryDispatcher;
@@ -15,7 +15,7 @@ public class UserController : ControllerBase
         _commandDispatcher = commandDispatcher;
     }
 
-    [HttpGet("users")]
+    [HttpGet]
     [Authorize(Roles = nameof(RoleType.Admin))]
     public async Task<ActionResult> GetAllUsers(
         [FromQuery] GetUsersQuery query,
@@ -48,5 +48,35 @@ public class UserController : ControllerBase
             ApiResponse<bool>.SuccessResponse(
                 true,
                 "User approval status updated successfully."));
+    }
+
+    [HttpPatch("{userId}")]
+    [Authorize(Roles = nameof(RoleType.Admin))]
+    public async Task<IActionResult> UpdateUser(
+    [FromRoute] int userId,
+    [FromBody] UpdateUserCommand command,
+    CancellationToken cancellationToken)
+    {
+        command.UserId = userId;
+
+        await _commandDispatcher.SendAsync(command, cancellationToken);
+
+        return Ok(ApiResponse<bool>.SuccessResponse(
+            true, "User updated successfully."));
+    }
+
+    [HttpDelete("{userId}")]
+    [Authorize(Roles = nameof(RoleType.Admin))]
+    public async Task<IActionResult> DeleteUser(
+    int userId,
+    CancellationToken cancellationToken)
+    {
+        await _commandDispatcher.SendAsync(
+            new DeleteUserCommand(userId),
+            cancellationToken);
+
+        return Ok(ApiResponse<bool>.SuccessResponse(
+            true,
+            "User deleted successfully."));
     }
 }

@@ -1,0 +1,1 @@
+public sealed record DeleteUserCommand(int UserId) : ICommand<bool>;
