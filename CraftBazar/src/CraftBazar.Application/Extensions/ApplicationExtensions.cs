@@ -5,6 +5,7 @@ using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using CraftBazar.Application.Commands.Authentication.Register;
 using CraftBazar.Application.Commands.Authentication.Login;
+using CraftBazar.Application.Queries.User;
 
 namespace CraftBazar.Application.Extensions;
 
@@ -32,6 +33,9 @@ public static class ApplicationExtensions
         services.AddScoped<
             ICommandHandler<LoginCommand, LoginResponseDto>,
             LoginCommandHandler>();
+
+        services.AddScoped<IQueryHandler<GetUsersQuery, List<UserResponseDto>>, GetUsersQueryHandler>();
+        services.AddScoped<ICommandHandler<UpdateUserApprovalCommand, bool>, UpdateUserApprovalCommandHandler>();
 
         return services;
     }

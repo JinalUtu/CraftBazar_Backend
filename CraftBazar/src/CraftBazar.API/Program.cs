@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using System.Text;
+using System.Text.Json.Serialization;
 using CraftBazar.API.Middleware;
 using CraftBazar.Application.AppServices.Configurations;
 using CraftBazar.Application.Extensions;
@@ -10,7 +11,13 @@ using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+.AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(
+            new JsonStringEnumConverter());
+    });
+//Convert C# object (enum) to JSON
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

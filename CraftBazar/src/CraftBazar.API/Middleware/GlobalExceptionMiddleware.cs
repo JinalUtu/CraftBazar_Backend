@@ -64,6 +64,11 @@ public sealed class GlobalExceptionMiddleware
                 message = ex.Message;
                 break;
 
+            case ForbiddenException:
+                statusCode = StatusCodes.Status403Forbidden;
+                message = ex.Message;
+                break;
+
             case ValidationException validationException:
                 statusCode = StatusCodes.Status400BadRequest;
                 message = "Validation failed.";

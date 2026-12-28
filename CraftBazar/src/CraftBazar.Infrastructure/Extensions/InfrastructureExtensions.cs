@@ -21,6 +21,7 @@ public static class InfrastructureExtensions
         services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
         services.AddSingleton<SqlConnectionProvider>();
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IRoleRepository, RoleRepository>();
         return services;
     }
 }
