@@ -22,6 +22,8 @@ public static class InfrastructureExtensions
         services.AddSingleton<SqlConnectionProvider>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IRoleRepository, RoleRepository>();
+
+        services.AddScoped<ICategoryRepository, CategoryRepository>();
         return services;
     }
 }

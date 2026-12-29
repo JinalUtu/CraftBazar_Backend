@@ -7,6 +7,8 @@ using CraftBazar.Application.Commands.Authentication.Register;
 using CraftBazar.Application.Commands.Authentication.Login;
 using CraftBazar.Application.Queries.User;
 using CraftBazar.Application.Users.DTOs;
+using CraftBazar.Application.Common.Models.Responses;
+using CraftBazar.Application.Queries.Categories.GetCategories;
 
 namespace CraftBazar.Application.Extensions;
 
@@ -40,6 +42,8 @@ public static class ApplicationExtensions
         services.AddScoped<ICommandHandler<UpdateUserApprovalCommand, bool>, UpdateUserApprovalCommandHandler>();
         services.AddScoped<ICommandHandler<UpdateUserCommand, bool>, UpdateUserCommandHandler>();
         services.AddScoped<ICommandHandler<DeleteUserCommand, bool>, DeleteUserCommandHandler>();
+
+        services.AddScoped<IQueryHandler<GetCategoriesQuery, PagedResponse<CategoryResponseDto>>, GetCategoriesQueryHandler>();
 
         return services;
     }
