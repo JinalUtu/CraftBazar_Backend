@@ -9,6 +9,10 @@ using CraftBazar.Application.Queries.User;
 using CraftBazar.Application.Users.DTOs;
 using CraftBazar.Application.Common.Models.Responses;
 using CraftBazar.Application.Queries.Categories.GetCategories;
+using CraftBazar.Application.Queries.Categories.GetCategoryById;
+using CraftBazar.Application.Commands.Categories.AddCategory;
+using CraftBazar.Application.Commands.Categories.UpdateCategory;
+using CraftBazar.Application.Commands.Categories.DeleteCategory;
 
 namespace CraftBazar.Application.Extensions;
 
@@ -44,7 +48,10 @@ public static class ApplicationExtensions
         services.AddScoped<ICommandHandler<DeleteUserCommand, bool>, DeleteUserCommandHandler>();
 
         services.AddScoped<IQueryHandler<GetCategoriesQuery, PagedResponse<CategoryResponseDto>>, GetCategoriesQueryHandler>();
-
+        services.AddScoped<IQueryHandler<GetCategoryByIdQuery, CategoryResponseDto>, GetCategoryByIdQueryHandler>();
+        services.AddScoped<ICommandHandler<AddCategoryCommand, bool>, AddCategoryCommandHandler>();
+        services.AddScoped<ICommandHandler<UpdateCategoryCommand, bool>, UpdateCategoryCommandHandler>();
+        services.AddScoped<ICommandHandler<DeleteCategoryCommand, bool>, DeleteCategoryCommandHandler>();
         return services;
     }
 }

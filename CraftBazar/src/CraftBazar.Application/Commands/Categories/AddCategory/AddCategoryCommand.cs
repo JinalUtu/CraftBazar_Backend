@@ -1,5 +1,10 @@
 namespace CraftBazar.Application.Commands.Categories.AddCategory;
 
-public sealed class AddCategoryCommand
+public sealed class AddCategoryCommand : ICommand<bool>
 {
+    public string Name { get; set; } = string.Empty;
+
+    public string? Description { get; set; } = string.Empty;
+
+    public string? ImageUrl { get; set; } = string.Empty;
 }
