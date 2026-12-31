@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7f4ee"/><stop offset="100%" stop-color="#e9dfd1"/></linearGradient>
+    <linearGradient id="cedar" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b56e43"/><stop offset="50%" stop-color="#9c5a32"/><stop offset="100%" stop-color="#844926"/></linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="435" rx="220" ry="26" fill="#cbbda9" opacity="0.65"/>
+  <!-- Iron Handles -->
+  <path d="M90 315 C60 315 60 275 100 275" fill="none" stroke="#2d3138" stroke-width="12" stroke-linecap="round"/>
+  <path d="M510 315 C540 315 540 275 500 275" fill="none" stroke="#2d3138" stroke-width="12" stroke-linecap="round"/>
+  <!-- Cedar Tray Base -->
+  <polygon points="100,290 500,290 475,410 125,410" fill="url(#cedar)"/>
+  <rect x="95" y="275" width="410" height="24" rx="6" fill="#c27c50"/>
+  <!-- Wood slats -->
+  <line x1="130" y1="330" x2="470" y2="330" stroke="#753d1d" stroke-width="2" opacity="0.5"/>
+  <line x1="135" y1="370" x2="465" y2="370" stroke="#753d1d" stroke-width="2" opacity="0.5"/>
+  <!-- Ceramic mug on tray -->
+  <rect x="240" y="210" width="85" height="75" rx="12" fill="#f7f3eb" stroke="#ddd4c5" stroke-width="2"/>
+  <path d="M325 228 C355 228 355 268 325 268" fill="none" stroke="#f7f3eb" stroke-width="10"/>
+</svg>

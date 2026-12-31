@@ -13,6 +13,14 @@ using CraftBazar.Application.Queries.Categories.GetCategoryById;
 using CraftBazar.Application.Commands.Categories.AddCategory;
 using CraftBazar.Application.Commands.Categories.UpdateCategory;
 using CraftBazar.Application.Commands.Categories.DeleteCategory;
+using CraftBazar.Application.Queries.Products.GetProducts;
+using CraftBazar.Application.Commands.Products.AddProduct;
+using CraftBazar.Application.Queries.Products.GetProductById;
+using CraftBazar.Application.Commands.Products.UpdateProduct;
+using CraftBazar.Application.Commands.Products.DeleteProduct;
+using CraftBazar.Application.Commands.Products.UpdateProductApproval;
+using CraftBazar.Application.Queries.Products.GetCustomerProducts;
+using CraftBazar.Application.Queries.Products.GetCustomerProductById;
 
 namespace CraftBazar.Application.Extensions;
 
@@ -52,6 +60,17 @@ public static class ApplicationExtensions
         services.AddScoped<ICommandHandler<AddCategoryCommand, bool>, AddCategoryCommandHandler>();
         services.AddScoped<ICommandHandler<UpdateCategoryCommand, bool>, UpdateCategoryCommandHandler>();
         services.AddScoped<ICommandHandler<DeleteCategoryCommand, bool>, DeleteCategoryCommandHandler>();
+
+        services.AddScoped<IQueryHandler<GetCustomerProductsQuery, PagedResponse<CustomerProductResponseDto>>, GetCustomerProductsQueryHandler>();
+        services.AddScoped<IQueryHandler<GetCustomerProductByIdQuery, CustomerProductResponseDto>, GetCustomerProductByIdQueryHandler>();
+
+        services.AddScoped<IQueryHandler<GetProductsQuery, PagedResponse<ProductResponseDto>>, GetProductsQueryHandler>();
+        services.AddScoped<IQueryHandler<GetProductByIdQuery, ProductResponseDto>, GetProductByIdQueryHandler>();
+        services.AddScoped<ICommandHandler<AddProductCommand, bool>, AddProductCommandHandler>();
+        services.AddScoped<ICommandHandler<UpdateProductCommand, bool>, UpdateProductCommandHandler>();
+        services.AddScoped<ICommandHandler<DeleteProductCommand, bool>, DeleteProductCommandHandler>();
+        services.AddScoped<ICommandHandler<UpdateProductApprovalCommand, bool>, UpdateProductApprovalCommandHandler>();
+
         return services;
     }
 }

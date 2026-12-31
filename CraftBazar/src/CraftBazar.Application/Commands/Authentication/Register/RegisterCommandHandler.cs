@@ -38,7 +38,7 @@ public sealed class RegisterCommandHandler
         }
 
         // Check Role Exists
-        var roleExists = await _roleRepository.RoleExistsAsync(command.RoleId);
+        var roleExists = await _roleRepository.RoleExistsAsync(command.RoleId ?? (int)RoleType.Customer);
         if (!roleExists)
         {
             throw new Exception(
@@ -68,7 +68,7 @@ public sealed class RegisterCommandHandler
             LastName = command.LastName,
             Email = command.Email,
             PasswordHash = passwordHash,
-            RoleId = command.RoleId,
+            RoleId = command.RoleId ?? (int)RoleType.Customer,
             ApprovalStatus = approvalStatus,
             CreatedDate = DateTime.UtcNow,
             IsDeleted = false

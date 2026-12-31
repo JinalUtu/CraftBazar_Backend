@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace CraftBazar.Infrastructure.Entities.Scaffolded;
+﻿using CraftBazar.Infrastructure.Entities.Scaffolded;
+using CraftBazar.Infrastructure.Enums;
 
 public partial class Product
 {
@@ -20,6 +18,9 @@ public partial class Product
     public int CategoryId { get; set; }
 
     public int SellerId { get; set; }
+
+    public ApprovalStatus ApprovalStatus { get; set; }
+        = ApprovalStatus.Pending;
 
     public DateTime CreatedDate { get; set; }
 

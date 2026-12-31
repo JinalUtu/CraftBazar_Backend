@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f5f0"/><stop offset="100%" stop-color="#ebe4da"/></linearGradient>
+    <linearGradient id="dowel" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#c49a6c"/><stop offset="50%" stop-color="#d8b48a"/><stop offset="100%" stop-color="#b28658"/></linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <!-- Hanging cord -->
+  <polyline points="150,150 300,60 450,150" fill="none" stroke="#9d8b78" stroke-width="4"/>
+  <circle cx="300" cy="60" r="6" fill="#7c6c5c"/>
+  <!-- Birch dowel -->
+  <rect x="115" y="142" width="370" height="18" rx="9" fill="url(#dowel)"/>
+  <!-- Woven Tapestry Body -->
+  <rect x="155" y="160" width="290" height="220" fill="#efe9df" stroke="#ded5c6" stroke-width="2"/>
+  <!-- Terracotta & mustard woven bands -->
+  <polygon points="155,210 300,295 445,210 445,245 300,330 155,245" fill="#c96b43"/>
+  <polygon points="155,255 300,340 445,255 445,280 300,365 155,280" fill="#d9a15b"/>
+  <!-- Copper beads -->
+  <g fill="#b87333">
+    <circle cx="205" cy="185" r="9"/><circle cx="252" cy="212" r="9"/><circle cx="300" cy="240" r="10"/>
+    <circle cx="348" cy="212" r="9"/><circle cx="395" cy="185" r="9"/>
+  </g>
+  <!-- Macrame fringe -->
+  <g stroke="#e6dfd3" stroke-width="7" stroke-linecap="round">
+    <line x1="168" y1="380" x2="168" y2="475"/><line x1="184" y1="380" x2="184" y2="490"/>
+    <line x1="200" y1="380" x2="200" y2="502"/><line x1="216" y1="380" x2="216" y2="512"/>
+    <line x1="232" y1="380" x2="232" y2="520"/><line x1="248" y1="380" x2="248" y2="526"/>
+    <line x1="264" y1="380" x2="264" y2="532"/><line x1="280" y1="380" x2="280" y2="536"/>
+    <line x1="296" y1="380" x2="296" y2="540"/><line x1="312" y1="380" x2="312" y2="536"/>
+    <line x1="328" y1="380" x2="328" y2="532"/><line x1="344" y1="380" x2="344" y2="526"/>
+    <line x1="360" y1="380" x2="360" y2="520"/><line x1="376" y1="380" x2="376" y2="512"/>
+    <line x1="392" y1="380" x2="392" y2="502"/><line x1="408" y1="380" x2="408" y2="490"/>
+    <line x1="424" y1="380" x2="424" y2="475"/>
+  </g>
+</svg>

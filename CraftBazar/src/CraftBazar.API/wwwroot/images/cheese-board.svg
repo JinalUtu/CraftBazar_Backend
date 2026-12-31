@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5f2ed"/><stop offset="100%" stop-color="#e5ddd0"/></linearGradient>
+    <linearGradient id="walnut" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5d3a24"/><stop offset="55%" stop-color="#4a2d1b"/><stop offset="100%" stop-color="#382012"/></linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="450" rx="195" ry="26" fill="#ccc1b0" opacity="0.65"/>
+  <!-- Large walnut board -->
+  <rect x="110" y="160" width="380" height="250" rx="22" fill="url(#walnut)"/>
+  <rect x="122" y="172" width="356" height="226" rx="16" fill="none" stroke="#6f472d" stroke-width="3" opacity="0.6"/>
+  <!-- Secondary small boards stacked -->
+  <rect x="145" y="210" width="230" height="150" rx="16" fill="#6b442b"/>
+  <!-- Cheese wedge & olives -->
+  <polygon points="210,320 330,275 340,340 210,340" fill="#f2c968"/>
+  <polygon points="210,320 330,275 315,250 205,295" fill="#fae199"/>
+  <circle cx="400" cy="250" r="14" fill="#6d8c3e"/>
+  <circle cx="425" cy="272" r="13" fill="#4f6b28"/>
+  <circle cx="385" cy="285" r="13" fill="#6d8c3e"/>
+  <!-- Rope handle -->
+  <circle cx="455" cy="285" r="10" fill="#f5f2ed"/>
+  <path d="M455 285 C520 265 520 305 455 285" fill="none" stroke="#cbb898" stroke-width="8" stroke-linecap="round"/>
+</svg>

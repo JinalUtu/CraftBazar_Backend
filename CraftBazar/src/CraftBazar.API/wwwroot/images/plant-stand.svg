@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7f4ef"/><stop offset="100%" stop-color="#eae3d7"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#a66e38"/><stop offset="50%" stop-color="#8b5a2b"/><stop offset="100%" stop-color="#70451f"/></linearGradient>
+    <linearGradient id="leaf1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4d8b55"/><stop offset="100%" stop-color="#2e5f36"/></linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="515" rx="130" ry="20" fill="#d3c8b8" opacity="0.7"/>
+  <!-- Wooden stand legs -->
+  <rect x="200" y="290" width="22" height="220" rx="6" fill="url(#wood)" transform="rotate(6 211 400)"/>
+  <rect x="378" y="290" width="22" height="220" rx="6" fill="url(#wood)" transform="rotate(-6 389 400)"/>
+  <rect x="289" y="300" width="22" height="215" rx="6" fill="#6f441f"/>
+  <rect x="198" y="340" width="204" height="18" rx="6" fill="url(#wood)"/>
+  <rect x="210" y="425" width="180" height="14" rx="5" fill="#7c4d25"/>
+  <!-- Ceramic white planter pot -->
+  <path d="M210 215 L390 215 L370 345 Q366 362 346 362 L254 362 Q234 362 230 345 Z" fill="#f9f7f3" stroke="#dfd8cc" stroke-width="3"/>
+  <ellipse cx="300" cy="215" rx="90" ry="16" fill="#efeae0" stroke="#dfd8cc" stroke-width="2"/>
+  <ellipse cx="300" cy="215" rx="76" ry="11" fill="#5b4636"/>
+  <!-- Houseplant leaves -->
+  <path d="M300 215 C270 155 205 135 170 165 C205 195 255 205 300 215 Z" fill="url(#leaf1)"/>
+  <path d="M300 215 C330 150 400 130 432 162 C398 195 345 205 300 215 Z" fill="#3f7a47"/>
+  <path d="M300 215 C265 130 230 85 255 60 C295 85 305 145 300 215 Z" fill="#52955a"/>
+  <path d="M300 215 C325 125 365 80 340 55 C305 85 295 150 300 215 Z" fill="#3a6e41"/>
+  <path d="M300 215 C295 140 292 95 300 45 C312 95 310 145 300 215 Z" fill="#65a86d"/>
+</svg>

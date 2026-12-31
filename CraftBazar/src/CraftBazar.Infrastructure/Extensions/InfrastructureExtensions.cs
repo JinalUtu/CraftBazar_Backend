@@ -24,6 +24,7 @@ public static class InfrastructureExtensions
         services.AddScoped<IRoleRepository, RoleRepository>();
 
         services.AddScoped<ICategoryRepository, CategoryRepository>();
+        services.AddScoped<IProductRepository, ProductRepository>();
         return services;
     }
 }

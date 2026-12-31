@@ -1,0 +1,4 @@
+class ProductRequestDto : BaseQueryPagination
+{
+
+}
