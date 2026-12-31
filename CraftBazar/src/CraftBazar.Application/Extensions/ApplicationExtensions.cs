@@ -53,6 +53,8 @@ public static class ApplicationExtensions
         services.AddScoped<IQueryHandler<GetUserByIdQuery, UserResponseDto>, GetUserByIdQueryHandler>();
         services.AddScoped<ICommandHandler<UpdateUserApprovalCommand, bool>, UpdateUserApprovalCommandHandler>();
         services.AddScoped<ICommandHandler<UpdateUserCommand, bool>, UpdateUserCommandHandler>();
+        services.AddScoped<ICommandHandler<UpdateUserRoleCommand, bool>, UpdateUserRoleCommandHandler>();
+        services.AddScoped<ICommandHandler<ChangePasswordCommand, bool>, ChangePasswordCommandHandler>();
         services.AddScoped<ICommandHandler<DeleteUserCommand, bool>, DeleteUserCommandHandler>();
 
         services.AddScoped<IQueryHandler<GetCategoriesQuery, PagedResponse<CategoryResponseDto>>, GetCategoriesQueryHandler>();

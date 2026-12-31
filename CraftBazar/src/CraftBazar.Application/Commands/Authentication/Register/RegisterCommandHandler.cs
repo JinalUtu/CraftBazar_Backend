@@ -41,15 +41,13 @@ public sealed class RegisterCommandHandler
         var roleExists = await _roleRepository.RoleExistsAsync(command.RoleId ?? (int)RoleType.Customer);
         if (!roleExists)
         {
-            throw new Exception(
-                "Invalid role selected.");
+            throw new BadRequestException("Invalid role selected.");
         }
 
         // Prevent Admin Registration
         if (command.RoleId == 1)
         {
-            throw new Exception(
-                "Admin registration is not allowed.");
+            throw new BadRequestException("Admin registration is not allowed.");
         }
 
         // 2. Hash the password

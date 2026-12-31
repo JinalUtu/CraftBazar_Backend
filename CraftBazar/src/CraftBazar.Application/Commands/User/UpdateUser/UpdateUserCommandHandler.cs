@@ -5,12 +5,10 @@ public sealed class UpdateUserCommandHandler
     : ICommandHandler<UpdateUserCommand, bool>
 {
     private readonly IUserRepository _userRepository;
-    private readonly IPasswordService _passwordService;
 
-    public UpdateUserCommandHandler(IUserRepository userRepository, IPasswordService passwordService)
+    public UpdateUserCommandHandler(IUserRepository userRepository)
     {
         _userRepository = userRepository;
-        _passwordService = passwordService;
     }
 
     public async Task<bool> HandleAsync(
@@ -32,12 +30,6 @@ public sealed class UpdateUserCommandHandler
 
         if (!string.IsNullOrWhiteSpace(command.Email))
             user.Email = command.Email;
-
-        if (!string.IsNullOrWhiteSpace(command.Password))
-            user.PasswordHash = _passwordService.HashPassword(command.Password);
-
-        if (command.RoleId.HasValue)
-            user.RoleId = command.RoleId.Value;
 
         _userRepository.Update(user);
 

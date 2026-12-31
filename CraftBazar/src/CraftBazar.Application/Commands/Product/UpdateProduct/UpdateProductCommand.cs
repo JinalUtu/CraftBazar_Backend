@@ -1,5 +1,8 @@
+using System.Text.Json.Serialization;
+
 public sealed class UpdateProductCommand : ICommand<bool>
 {
+    [JsonIgnore]
     public int ProductId { get; set; }
 
     public string Name { get; set; } = string.Empty;
@@ -14,6 +17,6 @@ public sealed class UpdateProductCommand : ICommand<bool>
 
     public int CategoryId { get; set; }
 
-    // Set from authenticated identity, not request body.
+    [JsonIgnore]
     public int SellerId { get; set; }
 }

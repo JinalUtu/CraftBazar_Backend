@@ -23,7 +23,7 @@ public class CategoryController : ControllerBase
 
     [HttpGet]
     [Authorize]
-    [ProducesResponseType(typeof(ApiResponse<PagedResponse<CategoryRequestDto>>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiResponse<PagedResponse<CategoryResponseDto>>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -35,8 +35,9 @@ public class CategoryController : ControllerBase
 
     [HttpGet("{categoryId}")]
     [Authorize]
-    [ProducesResponseType(typeof(ApiResponse<CategoryRequestDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiResponse<CategoryResponseDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult> GetCategory(int categoryId, CancellationToken cancellationToken)

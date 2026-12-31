@@ -26,7 +26,7 @@ public sealed class LoginCommandHandler : ICommandHandler<LoginCommand, LoginRes
         // 2. Check whether user exists
         if (user is null)
         {
-            throw new BadRequestException(
+            throw new UnauthorizedException(
                 "Invalid email or password.");
         }
 
@@ -37,7 +37,7 @@ public sealed class LoginCommandHandler : ICommandHandler<LoginCommand, LoginRes
 
         if (!isPasswordValid)
         {
-            throw new BadRequestException(
+            throw new UnauthorizedException(
                 "Invalid email or password.");
         }
         // Check approval status

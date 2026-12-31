@@ -109,7 +109,7 @@ public class ProductController : ControllerBase
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult> UpdateProduct(
-        int productId,
+        [FromRoute] int productId,
         [FromBody] UpdateProductCommand command,
         CancellationToken cancellationToken)
     {
